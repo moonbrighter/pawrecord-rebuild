@@ -96,10 +96,3 @@ function createPreviewActions (pet) {
 
   return createEl('div', 'pet-preview__actions', logButton, profileLink)
 }
-
-function createFact (label, ...value) {
-  return createEl('div', 'fact',
-    createEl('dt', '', label),
-    createEl('dd', '', ...value.map((v) => v ?? '—'))
-  )
-}

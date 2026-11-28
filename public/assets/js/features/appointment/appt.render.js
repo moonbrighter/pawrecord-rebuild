@@ -71,6 +71,8 @@ function createApptInfoActions (appointment) {
   const logButton = createEl('button', 'button--primary', 'Log a record')
   logButton.type = 'button'
   logButton.dataset.action = 'log-record'
+  logButton.dataset.apptId = appointment.appt_id
+  logButton.dataset.petId = appointment.pet_id
 
   const profileLink = createEl('a', 'button--secondary', 'View pet profile')
   profileLink.href = `pet.html?id=${appointment.pet_id}`

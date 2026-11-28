@@ -44,6 +44,7 @@ function createProfileActions (pet) {
   const logButton = createEl('button', 'button--primary', 'Log a record')
   logButton.type = 'button'
   logButton.dataset.action = 'log-record'
+  logButton.dataset.petId = pet.pet_id
 
   const editButton = createEl('button', 'button--secondary', 'Edit pet info')
   editButton.type = 'button'

@@ -24,3 +24,12 @@ tabList.addEventListener('keydown', (event) => {
   nextTab.focus()
   selectTab(nextTab)
 })
+
+const petProfile = document.getElementById('pet-profile-section')
+
+petProfile.addEventListener('click', (event) => {
+  const logButton = event.target.closest('[data-action="log-record"]')
+  if (!logButton) return
+
+  window.location.href = `log-record.html?id=${logButton.dataset.petId}`
+})

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../../assets/css/style.css" rel="stylesheet" />
+    <script src="../../assets/js/core/api.js" defer></script>
+    <script src="../../assets/js/core/auth.js" defer></script>
+    <script src="../../assets/js/features/record/record.render.js" defer></script>
+    <script src="../../assets/js/features/record/record.data.js" defer></script>
+    <script src="../../assets/js/features/shared/shared.events.js" defer></script>
+    <title>PawRecord</title>
+  </head>
+  <body>
+    <aside class="sidebar sticky">
+      <nav>
+        <ul>
+          <li><a class="sidebar-link" href="index.html">Home</a></li>
+          <li><a class="sidebar-link" href="pets.html">Pets</a></li>
+          <li><a class="sidebar-link" href="appointments.html">Appointments</a></li>
+          <li><a class="sidebar-link" href="notifications.html">Notifications</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="sign-out" class="sign-out">Sign out</button>
+    </aside>
+    <main>
+      <section id="log-record-section">
+        <h1>Log a record</h1>
+        <form id="log-record-form" class="log-record-form">
+          <div class="log-record-form__columns">
+            <div class="log-record-form__column">
+              <div class="field">
+                <label for="pet-input">Pet name</label>
+                <div class="log-record-form__row">
+                  <input id="pet-input" name="pet" type="search" placeholder="Search pet" disabled />
+                </div>
+              </div>
+              <div class="field">
+                <label for="medication-input">Medication</label>
+                <div class="log-record-form__row">
+                  <input id="medication-input" name="medication" type="text" placeholder="Enter medication name" />
+                  <select id="dose-select" name="dose" aria-label="Dose">
+                    <option>0.5mL</option>
+                    <option selected>1mL</option>
+                    <option>2mL</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="batch-input">Batch No.</label>
+                <input id="batch-input" name="batch_no" type="text" placeholder="Enter batch number" />
+              </div>
+              <div class="field">
+                <label for="record-type-select">Record type</label>
+                <select id="record-type-select" name="record_type" required>
+                  <option value="vaccination">Vaccination</option>
+                  <option value="treatment">Treatment</option>
+                  <option value="checkup">Checkup</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="next-due-input">Next due</label>
+                <input id="next-due-input" name="next_booster" type="date" />
+              </div>
+            </div>
+            <div class="log-record-form__column">
+              <div class="field">
+                <p class="log-record-form__label">Photos</p>
+                <p>Photo capture to be implemented.</p>
+              </div>
+              <div class="field">
+                <label for="notes-input">Clinical notes</label>
+                <textarea id="notes-input" name="clinical_notes" rows="4" placeholder="Dose given, reactions, observations, instructions for the owner."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="log-record-form__footer">
+            <button type="submit" class="button--primary">Save record</button>
+            <p>Saved on this device and synced when you're back online.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

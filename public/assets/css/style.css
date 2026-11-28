@@ -102,6 +102,10 @@ p {
   color: var(--neutral-body)
 }
 
+button {
+  padding: var(--space-xs) var(--space-md);
+}
+
 p,
 h1,
 h2,
@@ -269,6 +273,7 @@ section {
 
 .title-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-lg);
@@ -489,4 +494,79 @@ section {
 .empty-state__title {
  font-weight: bold; 
  color: var(--neutral-heading);
+}
+
+/* Log a record */
+
+.log-record-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border: 1px solid var(--neutral-stroke);
+
+  .field {
+    gap: var(--space-xs);
+  }
+
+  input,
+  select,
+  textarea {
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    background-color: var(--neutral-input);
+  }
+
+  select {
+    padding-right: calc(1rem + var(--space-md) + var(--space-sm));
+    background-position: right var(--space-md) center;
+    background-size: 1rem;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: none;
+  }
+}
+
+.log-record-form__columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+}
+
+.log-record-form__column {
+  flex: 1;
+  min-width: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.log-record-form__row {
+  display: flex;
+  gap: var(--space-sm);
+
+  input {
+    flex: 1;
+  }
+}
+
+.log-record-form__label {
+  color: inherit;
+}
+
+.log-record-form__qr {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  background-color: var(--neutral-input);
+}
+
+.log-record-form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--neutral-stroke);
 }

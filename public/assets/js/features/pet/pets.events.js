@@ -16,3 +16,12 @@ petsList.addEventListener('dblclick', (event) => {
 
   window.location.href = `pet.html?id=${card.dataset.petId}`
 })
+
+const petPreview = document.getElementById('pet-preview-section')
+
+petPreview.addEventListener('click', (event) => {
+  const logButton = event.target.closest('[data-action="log-record"]')
+  if (!logButton) return
+
+  window.location.href = `log-record.html?id=${logButton.dataset.petId}`
+})

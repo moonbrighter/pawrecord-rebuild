@@ -205,6 +205,10 @@ section {
   }
 }
 
+.sidebar-link[aria-current="page"] {
+  font-weight: 600;
+}
+
 .split-view {
   display: flex;
   height: 100%;
@@ -228,6 +232,10 @@ section {
 
 .card:hover {
   background-color: var(--neutral-surface);
+}
+
+.button--primary, .button-secondary {
+  cursor: pointer;
 }
 
 .status-pill {
@@ -593,8 +601,4 @@ section {
 
 .edit-pet-form input:read-only {
   color: var(--neutral-body);
-}
-
-.sidebar-link[aria-current="page"] {
-  font-weight: 600;
 }

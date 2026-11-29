@@ -41,17 +41,15 @@ function createProfileFacts (pet) {
 }
 
 function createProfileActions (pet) {
-  const logButton = createEl('button', 'button--primary', 'Log a record')
-  logButton.type = 'button'
-  logButton.dataset.action = 'log-record'
-  logButton.dataset.petId = pet.pet_id
+  const logLink = createEl('a', 'button--primary', 'Log a record')
+  logLink.href = `log-record.html?id=${appointment.pet_id}`
 
   const editButton = createEl('button', 'button--secondary', 'Edit pet info')
   editButton.type = 'button'
   editButton.dataset.action = 'edit-pet'
   editButton.dataset.petId = pet.pet_id
 
-  return createEl('div', 'pet-profile__actions', logButton, editButton)
+  return createEl('div', 'pet-profile__actions', logLink, editButton)
 }
 
 function displayRecords (records) {

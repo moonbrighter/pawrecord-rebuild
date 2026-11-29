@@ -68,14 +68,11 @@ function createOwnerNote (appointment) {
 }
 
 function createApptInfoActions (appointment) {
-  const logButton = createEl('button', 'button--primary', 'Log a record')
-  logButton.type = 'button'
-  logButton.dataset.action = 'log-record'
-  logButton.dataset.apptId = appointment.appt_id
-  logButton.dataset.petId = appointment.pet_id
+  const logLink = createEl('a', 'button--primary', 'Log a record')
+  logLink.href = `log-record.html?appt=${appointment.appt_id}&id=${appointment.pet_id}`
 
   const profileLink = createEl('a', 'button--secondary', 'View pet profile')
   profileLink.href = `pet.html?id=${appointment.pet_id}`
 
-  return createEl('div', 'appt-info__actions', logButton, profileLink)
+  return createEl('div', 'appt-info__actions', logLink, profileLink)
 }

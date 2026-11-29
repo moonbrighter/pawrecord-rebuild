@@ -86,13 +86,11 @@ function createLatestRecord (pet) {
 }
 
 function createPreviewActions (pet) {
-  const logButton = createEl('button', 'button--primary', 'Log a record')
-  logButton.type = 'button'
-  logButton.dataset.action = 'log-record'
-  logButton.dataset.petId = pet.pet_id
+  const logLink = createEl('a', 'button--primary', 'Log a record')
+  logLink.href = `log-record.html?id=${pet.pet_id}`
 
   const profileLink = createEl('a', 'button--secondary', 'View full profile')
   profileLink.href = `pet.html?id=${pet.pet_id}`
 
-  return createEl('div', 'pet-preview__actions', logButton, profileLink)
+  return createEl('div', 'pet-preview__actions', logLink, profileLink)
 }

@@ -17,6 +17,7 @@ async function fetchPetName () {
 }
 
 async function init () {
+  highlightSidebarLink()
   const name = await fetchPetName()
   displayPetName(name)
 }

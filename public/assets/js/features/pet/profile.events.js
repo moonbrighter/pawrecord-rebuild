@@ -33,3 +33,10 @@ petProfile.addEventListener('click', (event) => {
 
   window.location.href = `log-record.html?id=${logButton.dataset.petId}`
 })
+
+petProfile.addEventListener('click', (event) => {
+  const editButton = event.target.closest('[data-action="edit-pet"]')
+  if (!editButton) return
+
+  window.location.href = `edit-pet.html?id=${editButton.dataset.petId}`
+})

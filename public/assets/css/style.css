@@ -501,7 +501,8 @@ section {
 
 /* Log a record */
 
-.log-record-form {
+.log-record-form,
+.edit-pet-form {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -532,13 +533,15 @@ section {
   }
 }
 
-.log-record-form__columns {
+.log-record-form__columns,
+.edit-pet-form__columns {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xl);
 }
 
-.log-record-form__column {
+.log-record-form__column,
+.edit-pet-form__column {
   flex: 1;
   min-width: 18rem;
   display: flex;
@@ -555,7 +558,8 @@ section {
   }
 }
 
-.log-record-form__label {
+.log-record-form__label,
+.edit-pet-form__label {
   color: inherit;
 }
 
@@ -565,11 +569,32 @@ section {
   background-color: var(--neutral-input);
 }
 
-.log-record-form__footer {
+.log-record-form__footer,
+.edit-pet-form__footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-lg);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--neutral-stroke);
+}
+
+/* Edit pet */
+
+.edit-pet-form__row {
+  display: flex;
+  gap: var(--space-md);
+
+  .field {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.edit-pet-form input:read-only {
+  color: var(--neutral-body);
+}
+
+.sidebar-link[aria-current="page"] {
+  font-weight: 600;
 }

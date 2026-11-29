@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../../assets/css/style.css" rel="stylesheet" />
+    <script src="../../assets/js/core/api.js" defer></script>
+    <script src="../../assets/js/core/auth.js" defer></script>
+    <script src="../../assets/js/features/pet/edit.render.js" defer></script>
+    <script src="../../assets/js/features/pet/edit.data.js" defer></script>
+    <script src="../../assets/js/features/shared/events.js" defer></script>
+    <title>PawRecord</title>
+  </head>
+  <body>
+    <aside class="sidebar sticky">
+      <nav>
+        <ul>
+          <li><a class="sidebar-link" href="index.html">Home</a></li>
+          <li><a class="sidebar-link" href="pets.html" aria-current="page">Pets</a></li>
+          <li><a class="sidebar-link" href="appointments.html">Appointments</a></li>
+          <li><a class="sidebar-link" href="notifications.html">Notifications</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="sign-out" class="sign-out">Sign out</button>
+    </aside>
+    <main>
+      <section id="edit-pet-section">
+        <h1>Edit pet info</h1>
+        <form id="edit-pet-form" class="edit-pet-form">
+          <p id="edit-pet-pid" class="edit-pet-form__pid"></p>
+          <div class="edit-pet-form__columns">
+            <div class="edit-pet-form__column">
+              <div class="field">
+                <label for="pet-name-input">Pet name</label>
+                <input id="pet-name-input" name="name" type="text" required />
+              </div>
+              <div class="edit-pet-form__row">
+                <div class="field">
+                  <label for="species-select">Type</label>
+                  <select id="species-select" name="species" required>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="breed-input">Breed</label>
+                  <input id="breed-input" name="breed" type="text" required />
+                </div>
+              </div>
+              <div class="edit-pet-form__row">
+                <div class="field">
+                  <label for="sex-select">Sex</label>
+                  <select id="sex-select" name="sex" required>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="birth-date-input">Birthdate</label>
+                  <input id="birth-date-input" name="birth_date" type="date" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="owner-input">Owner</label>
+                <input id="owner-input" type="text" readonly />
+              </div>
+            </div>
+            <div class="edit-pet-form__column">
+              <div class="field">
+                <p class="edit-pet-form__label">Pet photo</p>
+                <p>Photo upload to be implemented.</p>
+              </div>
+              <div class="field">
+                <label for="notes-input">Allergies and notes</label>
+                <textarea id="notes-input" name="notes" rows="4" placeholder="Known allergies, temperament, or special handling."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="edit-pet-form__footer">
+            <button type="submit" class="button--primary">Save changes</button>
+            <a id="cancel-link" class="button--secondary" href="pets.html">Cancel</a>
+            <p>Saved on this device and synced when you're back online.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

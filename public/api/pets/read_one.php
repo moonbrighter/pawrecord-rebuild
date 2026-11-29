@@ -12,7 +12,7 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "vet") {
 $id = $_GET["id"] ?? 0;
 
 $stmt = $pdo->prepare(
-  'SELECT pet_id, p.name, species, breed, birth_date,
+  'SELECT pet_id, p.name, species, breed, sex, birth_date, notes,
           o.name AS owner_name
    FROM pets p
    INNER JOIN users o ON p.owner_id = o.user_id

@@ -49,6 +49,7 @@ function createProfileActions (pet) {
   const editButton = createEl('button', 'button--secondary', 'Edit pet info')
   editButton.type = 'button'
   editButton.dataset.action = 'edit-pet'
+  editButton.dataset.petId = pet.pet_id
 
   return createEl('div', 'pet-profile__actions', logButton, editButton)
 }

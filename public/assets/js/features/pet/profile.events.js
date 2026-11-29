@@ -34,9 +34,28 @@ petProfile.addEventListener('click', (event) => {
   window.location.href = `log-record.html?id=${logButton.dataset.petId}`
 })
 
-petProfile.addEventListener('click', (event) => {
-  const editButton = event.target.closest('[data-action="edit-pet"]')
-  if (!editButton) return
+const recordsSearch = document.getElementById('records-search')
 
-  window.location.href = `edit-pet.html?id=${editButton.dataset.petId}`
+recordsSearch.addEventListener('input', () => {
+  const query = recordsSearch.value.trim().toLowerCase()
+
+  const filtered = (pet?.records ?? []).filter((record) => {
+    const fields = [record.medication_name, formatLabel(record.record_type), formatLabel(record.booster_status)]
+    return fields.some((field) => (field ?? '').toLowerCase().includes(query))
+  })
+
+  displayRecords(filtered)
+})
+
+const petApptsSearch = document.getElementById('pet-appts-search')
+
+petApptsSearch.addEventListener('input', () => {
+  const query = petApptsSearch.value.trim().toLowerCase()
+
+  const filtered = (pet?.appointments ?? []).filter((appointment) => {
+    const fields = [formatLabel(appointment.reason), formatLabel(appointment.status), appointment.vet_name, appointment.description]
+    return fields.some((field) => (field ?? '').toLowerCase().includes(query))
+  })
+
+  displayPetAppointments(filtered)
 })

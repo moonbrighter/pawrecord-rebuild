@@ -1,3 +1,5 @@
+let pet = null
+
 async function fetchPet () {
   const params = new URLSearchParams(window.location.search)
   const petId = Number(params.get('id'))
@@ -19,7 +21,7 @@ async function fetchPet () {
 }
 
 async function init () {
-  const pet = await fetchPet()
+  pet = await fetchPet()
   displayPet(pet)
 }
 

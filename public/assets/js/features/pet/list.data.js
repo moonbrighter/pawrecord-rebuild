@@ -1,3 +1,5 @@
+let pets = []
+
 async function fetchPets () {
   try {
     const response = await fetch(`${API_BASE}/pets/read.php`)
@@ -17,7 +19,7 @@ async function fetchPets () {
 }
 
 async function init () {
-  const pets = await fetchPets()
+  pets = await fetchPets()
   displayPets(pets)
 }
 

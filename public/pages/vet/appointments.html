@@ -44,6 +44,17 @@
         <section id="appt-section">
           <div class="title-row">
             <h1>Appointments</h1>
+            <div class="toolbar">
+              <input type="search" id="appts-search" class="toolbar__search" placeholder="Search appointments" aria-label="Search pet or owner" />
+              <label class="toolbar__filter">
+                Filter by
+                <select class="toolbar__select">
+                  <option>Name</option>
+                  <option>Species</option>
+                  <option>Owner</option>
+                </select>
+              </label>
+            </div>
           </div>
           <ul id="appt-list" class="appt-list"></ul>
         </section>

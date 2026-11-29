@@ -1,3 +1,5 @@
+let appointments = []
+
 async function fetchAppointments () {
   try {
     const response = await fetch(`${API_BASE}/appointments/read.php`, {
@@ -19,7 +21,7 @@ async function fetchAppointments () {
 }
 
 async function init () {
-  const appointments = await fetchAppointments()
+  appointments = await fetchAppointments()
   displayAppointments(appointments)
 }
 

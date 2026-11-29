@@ -5,7 +5,6 @@ petsList.addEventListener('click', (event) => {
   if (!card) return
 
   const selectedPetId = card.dataset.petId
-  const pets = JSON.parse(localStorage.getItem('pets'))
   const pet = pets.find((p) => p.pet_id === Number(selectedPetId))
   renderPetPreview(pet)
 })
@@ -24,4 +23,17 @@ petPreview.addEventListener('click', (event) => {
   if (!logButton) return
 
   window.location.href = `log-record.html?id=${logButton.dataset.petId}`
+})
+
+const searchBar = document.getElementById('pets-search')
+
+searchBar.addEventListener('input', () => {
+  const query = searchBar.value.trim().toLowerCase()
+
+  const filtered = pets.filter((pet) => {
+    const fields = [pet.name, pet.species, pet.owner_name]
+    return fields.some((field) => (field ?? '').toLowerCase().includes(query))
+  })
+
+  displayPets(filtered)
 })

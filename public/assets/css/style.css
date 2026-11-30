@@ -561,7 +561,7 @@ section {
   display: flex;
   gap: var(--space-sm);
 
-  input {
+  > :first-child {
     flex: 1;
   }
 }
@@ -601,4 +601,11 @@ section {
 
 .edit-pet-form input:read-only {
   color: var(--neutral-body);
+}
+
+.log-record-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
 }

@@ -1,5 +1,3 @@
-let appointments = []
-
 async function fetchAppointments () {
   try {
     const response = await fetch(`${API_BASE}/appointments/read.php`, {
@@ -19,10 +17,3 @@ async function fetchAppointments () {
     throw error
   }
 }
-
-async function init () {
-  appointments = await fetchAppointments()
-  displayAppointments(appointments)
-}
-
-init()

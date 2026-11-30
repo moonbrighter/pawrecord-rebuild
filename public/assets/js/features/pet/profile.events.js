@@ -1,3 +1,12 @@
+let pet = null
+
+async function init () {
+  pet = await fetchPet()
+  displayPet(pet)
+}
+
+init()
+
 const tabList = document.querySelector('.pet-activity__tabs')
 const tabs = [...tabList.querySelectorAll('[role="tab"]')]
 

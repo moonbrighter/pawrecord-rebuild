@@ -1,3 +1,12 @@
+let pets = []
+
+async function init () {
+  pets = await fetchPets()
+  displayPets(pets)
+}
+
+init()
+
 const petsList = document.getElementById('pets-list')
 
 petsList.addEventListener('click', (event) => {

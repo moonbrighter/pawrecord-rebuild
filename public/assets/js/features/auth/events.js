@@ -4,8 +4,6 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault()
 
   const formData = new FormData(form)
-  const username = formData.get('username')
-  const password = formData.get('password')
 
   const pages = {
     vet: 'vet/index.html',

@@ -1,3 +1,12 @@
+let appointments = []
+
+async function init () {
+  appointments = await fetchAppointments()
+  displayAppointments(appointments)
+}
+
+init()
+
 const apptList = document.getElementById('appt-list')
 
 apptList.addEventListener('click', (event) => {

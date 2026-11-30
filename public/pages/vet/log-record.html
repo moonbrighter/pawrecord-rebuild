@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="../../assets/css/style.css" rel="stylesheet" />
     <script src="../../assets/js/core/api.js" defer></script>
-    <script src="../../assets/js/core/auth.js" defer></script>
+    <script src="../../assets/js/features/auth/data.js" defer></script>
+    <script src="../../assets/js/core/dom.js" defer></script>
     <script src="../../assets/js/features/record/render.js" defer></script>
+    <script src="../../assets/js/features/pet/data.js" defer></script>
+    <script src="../../assets/js/features/medication/data.js" defer></script>
     <script src="../../assets/js/features/record/data.js" defer></script>
+    <script src="../../assets/js/features/record/events.js" defer></script>
     <script src="../../assets/js/features/shared/events.js" defer></script>
     <title>PawRecord</title>
   </head>
@@ -27,6 +31,9 @@
       <section id="log-record-section">
         <h1>Log a record</h1>
         <form id="log-record-form" class="log-record-form">
+          <p id="log-record-pid" class="log-record-form__pid"></p>
+          <input id="pet-id-input" name="pet_id" type="hidden" />
+          <input id="appt-id-input" name="appt_id" type="hidden" />
           <div class="log-record-form__columns">
             <div class="log-record-form__column">
               <div class="field">
@@ -36,9 +43,19 @@
                 </div>
               </div>
               <div class="field">
-                <label for="medication-input">Medication</label>
+                <label for="record-type-select">Record type</label>
+                <select id="record-type-select" name="record_type" required>
+                  <option value="checkup">Checkup</option>
+                  <option value="vaccination">Vaccination</option>
+                  <option value="treatment">Treatment</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="medication-select">Medication</label>
                 <div class="log-record-form__row">
-                  <input id="medication-input" name="medication" type="text" placeholder="Enter medication name" />
+                  <select id="medication-select" name="med_id">
+                    <option value="">None</option>
+                  </select>
                   <select id="dose-select" name="dose" aria-label="Dose">
                     <option>0.5mL</option>
                     <option selected>1mL</option>
@@ -49,14 +66,6 @@
               <div class="field">
                 <label for="batch-input">Batch No.</label>
                 <input id="batch-input" name="batch_no" type="text" placeholder="Enter batch number" />
-              </div>
-              <div class="field">
-                <label for="record-type-select">Record type</label>
-                <select id="record-type-select" name="record_type" required>
-                  <option value="vaccination">Vaccination</option>
-                  <option value="treatment">Treatment</option>
-                  <option value="checkup">Checkup</option>
-                </select>
               </div>
               <div class="field">
                 <label for="next-due-input">Next due</label>

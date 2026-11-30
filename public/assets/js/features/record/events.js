@@ -1,8 +1,9 @@
 async function init () {
   highlightSidebarLink()
   updateMedicationValidity()
-  const pet = await fetchPet()
-  displayRecordForm(pet)
+  const pets = await fetchPets()
+  displayPetOptions(pets)
+  displayRecordForm()
   const medications = await fetchMedications()
   displayMedicationOptions(medications)
 }
@@ -24,6 +25,7 @@ form.addEventListener('submit', async (event) => {
   }
 })
 
+document.getElementById('pet-select').addEventListener('change', updatePetSelection)
 document.getElementById('record-type-select').addEventListener('change', updateMedicationValidity)
 document.getElementById('medication-select').addEventListener('change', updateMedicationValidity)
 

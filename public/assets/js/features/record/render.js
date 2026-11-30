@@ -1,10 +1,35 @@
-function displayRecordForm(pet) {
-  const params = new URLSearchParams(window.location.search)
+function displayPetOptions (pets) {
+  const select = document.getElementById('pet-select')
 
-  document.getElementById('log-record-pid').textContent = `PID: ${pet.pet_id}`
-  document.getElementById('pet-input').value = pet.name
-  document.getElementById('pet-id-input').value = pet.pet_id
+  pets.forEach((pet) => {
+    const option = createEl('option', '', pet.name)
+    option.value = pet.pet_id
+    select.append(option)
+  })
+}
+
+function displayRecordForm() {
+  const params = new URLSearchParams(window.location.search)
+  const petSelect = document.getElementById('pet-select')
+
   document.getElementById('appt-id-input').value = params.get('appt') ?? ''
+
+  if (params.has('id')) {
+    petSelect.value = params.get('id')
+    petSelect.disabled = true
+  } else {
+    petSelect.required = true
+  }
+
+  updatePetSelection()
+}
+
+function updatePetSelection () {
+  const petSelect = document.getElementById('pet-select')
+
+  document.getElementById('pet-id-input').value = petSelect.value
+  document.getElementById('log-record-pid').textContent = petSelect.value ? `PID: ${petSelect.value}` : ''
+  petSelect.setCustomValidity(petSelect.validity.valueMissing ? 'Select a pet.' : '')
 }
 
 function displayMedicationOptions (medications) {
@@ -29,14 +54,19 @@ function updateMedicationValidity () {
 
 function highlightSidebarLink () {
   const params = new URLSearchParams(window.location.search)
-  const activePage = params.has('appt') ? 'appointments.html' : 'pets.html'
+  let activePage = 'index.html'
+  if (params.has('appt')) activePage = 'appointments.html'
+  else if (params.has('id')) activePage = 'pets.html'
   document.querySelector(`.sidebar-link[href="${activePage}"]`).setAttribute('aria-current', 'page')
 }
 
 function displayRecordSuccess () {
   const params = new URLSearchParams(window.location.search)
   const backLink = createEl('a', 'button--primary', 'Go back')
-  backLink.href = params.has('appt') ? 'appointments.html' : `pet.html?id=${params.get('id')}`
+  let backPage = 'index.html'
+  if (params.has('appt')) backPage = 'appointments.html'
+  else if (params.has('id')) backPage = `pet.html?id=${params.get('id')}`
+  backLink.href = backPage
 
   const result = createEl('div', 'log-record-result',
     createEl('p', 'log-record-result__message', 'Record saved.'),

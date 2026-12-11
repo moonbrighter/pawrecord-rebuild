@@ -35,8 +35,8 @@ function createPreviewSummary (pet) {
   const avatar = createEl('div', 'pet-preview__avatar', '🐾')
   avatar.setAttribute('aria-hidden', 'true')
 
-  const breed = createEl('span', 'pet-preview__breed', pet.breed ?? '')
-  const name = createEl('h2', 'pet-preview__name', pet.name, ' · ', breed)
+  const species = createEl('span', 'pet-preview__species', pet.species ?? '')
+  const name = createEl('h2', 'pet-preview__name', pet.name, ' · ', species)
   name.id = 'pet-preview-name'
 
   const pid = createEl('p', 'pet-preview__pid', `PID: ${pet.pet_id}`)
@@ -51,7 +51,7 @@ function createPreviewFacts (pet) {
     : ['—']
 
   return createEl('dl', 'pet-preview__facts',
-    createFact('Species', pet.species),
+    createFact('Breed', pet.breed),
     createFact('Owner', pet.owner_name),
     createFact('Age', getAge(pet.birth_date)),
     createFact('Birthdate', formatDate(pet.birth_date)),

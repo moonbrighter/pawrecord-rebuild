@@ -163,6 +163,11 @@ section {
   height: 100vh;
 }
 
+.dashboard {
+  display: flex;
+  height: 100%;
+}
+
 .title {
   color: var(--care-coral);
 }
@@ -559,11 +564,18 @@ section {
 
 .log-record-form__row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
 
   > :first-child {
     flex: 1;
   }
+}
+
+.log-record-form__dose {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .log-record-form__label,

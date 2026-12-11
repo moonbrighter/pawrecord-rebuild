@@ -50,17 +50,20 @@
                   <option value="treatment">Treatment</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="medication-select">Medication</label>
-                <div class="log-record-form__row">
-                  <select id="medication-select" name="med_id">
-                    <option value="">None</option>
-                  </select>
-                  <select id="dose-select" name="dose" aria-label="Dose">
-                    <option>0.5mL</option>
-                    <option selected>1mL</option>
-                    <option>2mL</option>
-                  </select>
+
+              <div class="log-record-form__row">
+                <div class="field">
+                  <label for="medication-select">Medication</label>
+                    <select id="medication-select" name="med_id">
+                      <option value="">None</option>
+                    </select>
+                </div>
+                <div class="field">
+                  <label for="dose-input">Dose</label>
+                  <div class="log-record-form__dose">
+                    <input type="number" min="0" max="100" step="0.1" id="dose-select" name="dose" placeholder="1.5" aria-label="Dose">
+                    <span>mL</span>
+                  </div>
                 </div>
               </div>
               <div class="field">

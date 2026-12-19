@@ -1,6 +1,6 @@
 function displayGreeting () {
   const user = JSON.parse(localStorage.getItem('user'))
-  const greeting = document.getElementById('greeting-name')
+  const greeting = document.querySelector('.greeting-name')
   greeting.textContent = user.name
 }
 

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../../assets/css/style.css" rel="stylesheet" />
+    <script src="../../assets/js/core/api.js" defer></script>
+    <script src="../../assets/js/features/auth/data.js" defer></script>
+    <script src="../../assets/js/core/dom.js" defer></script>
+    <script src="../../assets/js/features/record/render.js" defer></script>
+    <script src="../../assets/js/features/pet/data.js" defer></script>
+    <script src="../../assets/js/features/medication/data.js" defer></script>
+    <script src="../../assets/js/features/record/data.js" defer></script>
+    <script src="../../assets/js/features/record/events.js" defer></script>
+    <script src="../../assets/js/features/shared/events.js" defer></script>
+    <title>PawRecord</title>
+  </head>
+  <body>
+    <main>
+      <section id="book-appt-section">
+        <h1>Book an appointment</h1>
+        <form id="book-appt-form" class="book-appt-form">
+          <p id="book-appt-pid" class="book-appt-form__pid"></p>
+          <input id="pet-id-input" name="pet_id" type="hidden" />
+          <input id="appt-id-input" name="appt_id" type="hidden" />
+          <div class="book-appt-form__columns">
+            <div class="book-appt-form__column">
+              <div class="field">
+                <label for="pet-select">Pet name</label>
+                <select id="pet-select">
+                  <option value="">Select a pet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reason-input">Reason</label>
+                <select id="reason-select" name="reason" required>
+                  <option value="checkup" selected>Wellness checkup</option>
+                  <option value="sick_or_injured">Sick or injured</option>
+                  <option value="behavior">Behavior concern</option>
+                  <option value="vaccination">Vaccination</option>
+                  <option value="follow_up">Follow-up</option>
+                  <option value="surgery_procedure">
+                    Surgery or Procedure
+                  </option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="next-due-input">Next due</label>
+                <input id="next-due-input" name="next_booster" type="date" />
+              </div>
+            </div>
+            <div class="book-appt-form__column">
+              <div class="fiel">
+                <label for="time-chip">Time</label>
+                <p>Time chips to be implemented</p>
+              </div>
+              <div class="field">
+                <label for="notes-input">Notes (optional)</label>
+                <textarea
+                  id="notes-input"
+                  name="clinical_notes"
+                  rows="4"
+                  placeholder="Anything the clinic should know?"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="book-appt-form__footer">
+            <div class="actions">
+              <button class="button--secondary">Cancel</button>
+              <button type="submit" class="button--primary">Send request</button>
+            </div>
+            <p>Your request stays Pending until the clinic confirms it.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

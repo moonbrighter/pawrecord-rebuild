@@ -53,6 +53,16 @@
   font-display: swap;
 }
 
+@media (width <= 480px) {
+  .book-appt-form__footer .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}
+
 /* CSS Reset */
 
 *,
@@ -278,6 +288,13 @@ section {
   flex-direction: column;
 }
 
+/* Pet Owner */
+
+.book-appt-form__footer .actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
 /* Vet */
 
 .profile-split-view > * {
@@ -287,8 +304,8 @@ section {
 .title-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-lg);
 }
 
@@ -296,6 +313,7 @@ section {
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  width: 100%;
 }
 
 .toolbar__search {
@@ -508,14 +526,15 @@ section {
 }
 
 .empty-state__title {
- font-weight: bold; 
+ font-weight: bold;
  color: var(--neutral-heading);
 }
 
 /* Log a record */
 
 .log-record-form,
-.edit-pet-form {
+.edit-pet-form,
+.book-appt-form {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -547,14 +566,16 @@ section {
 }
 
 .log-record-form__columns,
-.edit-pet-form__columns {
+.edit-pet-form__columns,
+.book-appt-form__columns {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xl);
 }
 
 .log-record-form__column,
-.edit-pet-form__column {
+.edit-pet-form__column,
+.book-appt-form__column {
   flex: 1;
   min-width: 18rem;
   display: flex;
@@ -590,7 +611,8 @@ section {
 }
 
 .log-record-form__footer,
-.edit-pet-form__footer {
+.edit-pet-form__footer,
+.book-appt-form__footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

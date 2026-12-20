@@ -221,7 +221,11 @@ section {
 .bottom-nav {
   display: none;
   width: 100%;
-  padding: var(--space-md) 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  padding: var(--space-lg) 0;
+  background-color: var(--neutral-white);
 
   a {
     display: block;
@@ -374,7 +378,7 @@ section {
 
 /* Responsive */
 
-@media (width <= 480px) {
+@media (width <= 670px) {
   body {
     display: flex;
     flex-direction: column;

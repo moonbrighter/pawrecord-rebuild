@@ -284,3 +284,9 @@
   align-items: flex-start;
   gap: var(--space-md);
 }
+
+@media (width <= 1000px) {
+  #pet-preview-section {
+    display: none;
+  }
+}

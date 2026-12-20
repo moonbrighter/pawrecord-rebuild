@@ -1,0 +1,6 @@
+/* Pet Owner */
+
+.book-appt-form__footer .actions {
+  display: flex;
+  gap: var(--space-sm);
+}

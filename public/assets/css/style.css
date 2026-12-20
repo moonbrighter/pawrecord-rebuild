@@ -53,16 +53,6 @@
   font-display: swap;
 }
 
-@media (width <= 480px) {
-  .book-appt-form__footer .actions {
-    width: 100%;
-  }
-
-  .actions > * {
-    flex: 1;
-  }
-}
-
 /* CSS Reset */
 
 *,
@@ -74,6 +64,10 @@
 * {
   margin: 0;
   padding: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -224,6 +218,32 @@ section {
   font-weight: 600;
 }
 
+.bottom-nav {
+  display: none;
+  width: 100%;
+  padding: var(--space-md) 0;
+
+  a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--action-primary);
+  }
+}
+
+.bottom-nav nav,
+.bottom-nav ul {
+  display: flex;
+  width: 100%;
+}
+
+.bottom-nav ul {
+  justify-content: space-evenly;
+}
+
 .split-view {
   display: flex;
   height: 100%;
@@ -288,249 +308,7 @@ section {
   flex-direction: column;
 }
 
-/* Pet Owner */
-
-.book-appt-form__footer .actions {
-  display: flex;
-  gap: var(--space-sm);
-}
-
-/* Vet */
-
-.profile-split-view > * {
-  flex: 1 !important;
-}
-
-.title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-lg);
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  width: 100%;
-}
-
-.toolbar__search {
-  flex: 1;
-  padding: var(--space-sm) var(--space-md);
-  border: none;
-  background-color: var(--neutral-input);
-}
-
-.pets-list,
-.appt-list,
-.records-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.pet-card__species {
-  font-weight: 400;
-}
-
-.fact {
-  display: flex;
-  justify-content: space-between;
-  padding: var(--space-sm);
-  border-bottom: 1px solid var(--neutral-stroke);
-
-  dd {
-    font-weight: bold;
-  }
-}
-
-#pet-preview-section {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-
-  .pet-preview__summary {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-md);
-    border: 1px solid var(--neutral-stroke);
-  }
-
-  .pet-preview__latest {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .record-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    padding: var(--space-md);
-    border: 1px solid var(--neutral-stroke);
-  }
-
-  .pet-preview__actions {
-    display: flex;
-    gap: var(--space-sm);
-  }
-}
-
-#pet-profile-section {
-  .pet-profile__actions {
-    display: flex;
-    gap: var(--space-sm);
-
-    button {
-      flex: 1;
-    }
-  }
-
-  .pet-profile__summary {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-md);
-    border: 1px solid var(--neutral-stroke);
-  }
-}
-
-.pet-preview__actions > *, .pet-profile__actions > * {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-#pet-activity-section {
-  .pet-activity__tabs {
-    display: flex;
-    border-bottom: 1px solid var(--neutral-stroke);
-  }
-
-  [role="tab"] {
-    flex: 1;
-    padding: var(--space-sm);
-    border: none;
-    background: none;
-    color: var(--neutral-placeholder);
-  }
-
-  [role="tab"][aria-selected="true"] {
-    color: var(--care-coral);
-    border-bottom: 2px solid var(--care-coral);
-  }
-
-  .pet-activity__panel:not([hidden]),
-  #appointments-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  .record-item {
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-md);
-  }
-
-  .record-item__tags {
-    display: flex;
-    gap: var(--space-xs);
-  }
-
-  .record-item__booster {
-    text-align: right;
-  }
-
-  .appt-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .appt-group__label {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--neutral-body);
-  }
-
-  .pet-appt-card {
-    align-items: center;
-    gap: var(--space-md);
-  }
-
-  .pet-appt-card__date {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: var(--space-xs) var(--space-sm);
-    background-color: var(--action-tint);
-  }
-
-  .pet-appt-card__info {
-    flex: 1;
-  }
-
-  .pet-appt-card__top-row {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-sm);
-  }
-}
-
-#appt-info-section {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-
-  .appt-info__summary {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-md);
-    border: 1px solid var(--neutral-stroke);
-  }
-
-  .appt-info__owner-note {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .appt-info__note {
-    padding: var(--space-md);
-    background-color: var(--neutral-surface);
-  }
-
-  .appt-info__actions {
-    display: flex;
-    gap: var(--space-sm);
-  }
-
-  .appt-info__actions > * {
-    flex: 1;
-    text-align: center;
-  }
-}
-
-.empty-state {
-  max-width: 400px;
-  margin: auto;
-  text-align: center;
-  font-size: var(--space-md);
-}
-
-.empty-state__title {
- font-weight: bold;
- color: var(--neutral-heading);
-}
-
-/* Log a record */
+/* Shared Forms */
 
 .log-record-form,
 .edit-pet-form,
@@ -583,33 +361,6 @@ section {
   gap: var(--space-md);
 }
 
-.log-record-form__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-
-  > :first-child {
-    flex: 1;
-  }
-}
-
-.log-record-form__dose {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.log-record-form__label,
-.edit-pet-form__label {
-  color: inherit;
-}
-
-.log-record-form__qr {
-  padding: var(--space-sm) var(--space-md);
-  border: none;
-  background-color: var(--neutral-input);
-}
-
 .log-record-form__footer,
 .edit-pet-form__footer,
 .book-appt-form__footer {
@@ -621,25 +372,27 @@ section {
   border-top: 1px solid var(--neutral-stroke);
 }
 
-/* Edit pet */
+/* Responsive */
 
-.edit-pet-form__row {
-  display: flex;
-  gap: var(--space-md);
-
-  .field {
-    flex: 1;
-    min-width: 0;
+@media (width <= 480px) {
+  body {
+    display: flex;
+    flex-direction: column;
   }
-}
 
-.edit-pet-form input:read-only {
-  color: var(--neutral-body);
-}
+  .book-appt-form__footer .actions {
+    width: 100%;
+  }
 
-.log-record-result {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
+  .book-appt-form__footer .actions > * {
+    flex: 1;
+  }
+
+  .bottom-nav {
+    display: flex;
+  }
+
+  .sidebar {
+    display: none;
+  }
 }

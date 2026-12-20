@@ -262,6 +262,104 @@ section {
   border-left: 1px solid var(--neutral-stroke);
 }
 
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.toolbar__search {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  background-color: var(--neutral-input);
+}
+
+.pets-list,
+.appt-list,
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+#pet-preview-section {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  .pet-preview__summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md);
+    border: 1px solid var(--neutral-stroke);
+  }
+
+  .pet-preview__latest {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .record-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border: 1px solid var(--neutral-stroke);
+  }
+
+  .pet-preview__actions {
+    display: flex;
+    gap: var(--space-sm);
+  }
+}
+
+.pet-card__species {
+  font-weight: 400;
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--neutral-stroke);
+
+  dd {
+    font-weight: bold;
+  }
+}
+
+.pet-preview__actions > *, .pet-profile__actions > * {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-state {
+  max-width: 400px;
+  margin: auto;
+  text-align: center;
+  font-size: var(--space-md);
+}
+
+.empty-state__title {
+ font-weight: bold;
+ color: var(--neutral-heading);
+}
+
 .card {
   display: flex;
   padding: var(--space-md);
@@ -377,6 +475,12 @@ section {
 }
 
 /* Responsive */
+
+@media (width <= 1000px) {
+  #pet-preview-section {
+    display: none;
+  }
+}
 
 @media (width <= 670px) {
   body {

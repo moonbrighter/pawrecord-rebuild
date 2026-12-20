@@ -3,10 +3,18 @@ session_start();
 header("Content-Type: application/json");
 require __DIR__ . "/../db.php";
 
-if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "vet") {
+if (!isset($_SESSION["user_id"])) {
   http_response_code(401);
   echo json_encode(["success" => false, "message" => "Not allowed!"]);
   exit();
+}
+
+$where = "";
+$params = [];
+
+if ($_SESSION["role"] === "owner") {
+  $where = "WHERE p.owner_id = :owner_id";
+  $params["owner_id"] = $_SESSION["user_id"];
 }
 
 $stmt = $pdo->prepare(
@@ -33,9 +41,10 @@ $stmt = $pdo->prepare(
     LIMIT 1
   )
   LEFT JOIN medications m ON r.med_id = m.med_id
+  $where
   ORDER BY p.name ASC",
 );
-$stmt->execute();
+$stmt->execute($params);
 $pets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 echo json_encode(["success" => true, "pets" => $pets]);

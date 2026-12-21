@@ -62,7 +62,7 @@ petApptsSearch.addEventListener('input', () => {
   const query = petApptsSearch.value.trim().toLowerCase()
 
   const filtered = (pet?.appointments ?? []).filter((appointment) => {
-    const fields = [formatLabel(appointment.reason), formatLabel(appointment.status), appointment.vet_name, appointment.description]
+    const fields = [formatLabel(appointment.reason), formatLabel(appointment.status), appointment.vet_name, appointment.notes]
     return fields.some((field) => (field ?? '').toLowerCase().includes(query))
   })
 

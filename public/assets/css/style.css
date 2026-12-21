@@ -457,7 +457,7 @@ section {
 .edit-pet-form__column,
 .book-appt-form__column {
   flex: 1;
-  min-width: 18rem;
+  min-width: min(18rem, 100%);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -474,6 +474,13 @@ section {
   border-top: 1px solid var(--neutral-stroke);
 }
 
+.form-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
 /* Responsive */
 
 @media (width <= 1000px) {
@@ -488,12 +495,12 @@ section {
     flex-direction: column;
   }
 
-  .book-appt-form__footer .actions {
-    width: 100%;
+  main {
+    padding-bottom: 5rem;
   }
 
-  .book-appt-form__footer .actions > * {
-    flex: 1;
+  .book-appt-form__footer button {
+    width: 100%;
   }
 
   .bottom-nav {

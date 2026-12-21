@@ -1,7 +1,7 @@
 function displayPets (pets) {
   const petsList = document.getElementById('pets-list')
   petsList.innerHTML = ''
-  
+
   for (const pet of pets) {
     petsList.append(createEl('li', '', createPetCard(pet)))
   }
@@ -10,8 +10,13 @@ function displayPets (pets) {
 function createPetCard (pet) {
   const species = createEl('span', 'pet-card__species', pet.species)
   const title = createEl('h3', 'pet-card__name', pet.name, ' · ', species)
-  const owner = createEl('p', 'pet-card__owner', `Owner: ${pet.owner_name ?? '—'}`)
-  const details = createEl('div', 'pet-card__details', title, owner)
+  const details = createEl('div', 'pet-card__details', title)
+
+  const user = JSON.parse(localStorage.getItem('user'))
+  if (user.role !== 'owner') {
+    const owner = createEl('p', 'pet-card__owner', `Owner: ${pet.owner_name ?? '—'}`)
+    details.append(owner)
+  }
 
   const card = createEl('article', 'pet-card card', details)
   card.dataset.petId = pet.pet_id
@@ -22,12 +27,16 @@ function renderPetPreview (pet) {
   const preview = document.getElementById('pet-preview-section')
   preview.innerHTML = ''
 
-  preview.append(
-    createPreviewSummary(pet),
-    createPreviewFacts(pet),
-    createLatestRecord(pet),
-    createPreviewActions(pet)
-  )
+  preview.append(createPreviewSummary(pet), createPreviewFacts(pet))
+
+  const user = JSON.parse(localStorage.getItem('user'))
+  if (user.role !== 'owner') {
+    preview.append(createLatestRecord(pet))
+  } else {
+    preview.append(createUpcomingAppointment(pet))
+  }
+
+  preview.append(createPreviewActions(pet))
   preview.hidden = false
 }
 
@@ -85,12 +94,43 @@ function createLatestRecord (pet) {
   return createEl('div', 'pet-preview__latest', heading, card)
 }
 
-function createPreviewActions (pet) {
-  const logLink = createEl('a', 'button--primary', 'Log a record')
-  logLink.href = `log-record.html?id=${pet.pet_id}`
+function createUpcomingAppointment(pet) {
+  const heading = createEl('h3', 'pet-preview__section-title', 'Upcoming visit')
+
+  if (!pet.appt_id) {
+    return createEl('div', 'pet-preview__latest', heading, createEl('p', '', 'No upcoming appointments yet.'))
+  }
+
+  const title = createEl('h4', 'record-card__title', formatLabel(pet.appt_reason))
+  const date = pet.scheduled_at ?? pet.requested_at
+  const dateLabel = pet.scheduled_at ? 'Scheduled for' : 'Requested for'
+  const time = createEl('p', '', `${dateLabel}: ${formatDate(date)} · ${formatTime(date)}`)
+  const vet = createEl('p', '', pet.vet_name ?? 'No vet assigned yet')
+  const status = createEl('p', '', createEl('span', 'status-pill', formatLabel(pet.appt_status)))
+
+  const card = createEl('article', 'record-card', title, time, vet, status)
+  card.dataset.apptId = pet.appt_id
+
+  return createEl('div', 'pet-preview__latest', heading, card)
+}
+
+function createPreviewActions(pet) {
+  const user = JSON.parse(localStorage.getItem('user'))
+  const actions = createEl('div', 'pet-preview__actions')
+
+  let link = null;
+  if (user.role !== 'owner') {
+    link = createEl('a', 'button--primary', 'Log a record')
+    link.href = `log-record.html?id=${pet.pet_id}`
+  } else {
+    link = createEl('a', 'button--primary', 'Book a visit')
+    link.href = `book-appt.html?id=${pet.pet_id}`
+  }
+  actions.append(link)
 
   const profileLink = createEl('a', 'button--secondary', 'View full profile')
   profileLink.href = `pet.html?id=${pet.pet_id}`
+  actions.append(profileLink)
 
-  return createEl('div', 'pet-preview__actions', logLink, profileLink)
+  return actions
 }

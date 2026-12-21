@@ -30,7 +30,14 @@ $stmt = $pdo->prepare(
             WHEN r.next_booster < CURDATE() THEN 'overdue'
             WHEN r.next_booster <= CURDATE() + INTERVAL 3 DAY THEN 'due_soon'
             ELSE 'up_to_date'
-          END AS booster_status
+          END AS booster_status,
+          a.appt_id,
+          a.reason      AS appt_reason,
+          a.notes       AS appt_notes,
+          a.requested_at,
+          a.scheduled_at,
+          a.status      AS appt_status,
+          v.name        AS vet_name
   FROM pets p
   INNER JOIN users o ON p.owner_id = o.user_id
   LEFT JOIN health_records r ON r.record_id = (
@@ -41,6 +48,16 @@ $stmt = $pdo->prepare(
     LIMIT 1
   )
   LEFT JOIN medications m ON r.med_id = m.med_id
+  LEFT JOIN appointments a ON a.appt_id = (
+    SELECT a2.appt_id
+    FROM appointments a2
+    WHERE a2.pet_id = p.pet_id
+      AND a2.status IN ('pending', 'confirmed')
+      AND (a2.scheduled_at IS NULL OR a2.scheduled_at >= NOW())
+    ORDER BY a2.scheduled_at IS NULL, a2.scheduled_at ASC, a2.appt_id ASC
+    LIMIT 1
+  )
+  LEFT JOIN users v ON a.vet_id = v.user_id
   $where
   ORDER BY p.name ASC",
 );

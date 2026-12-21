@@ -20,7 +20,10 @@ async function logout () {
   if (!result.success) {
     throw new Error(result.message)
   }
-  localStorage.removeItem('user')
+  // Clear cached data so the next account doesn't see this one's pets/appointments.
+  for (const key of ['user', 'pets', 'appointments', 'medications']) {
+    localStorage.removeItem(key)
+  }
 }
 
 // Returns the logged-in user ({ user_id, role }) or null if there is no session.

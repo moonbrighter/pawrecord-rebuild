@@ -12,7 +12,7 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "vet") {
 $id = $_GET["id"] ?? 0;
 
 $stmt = $pdo->prepare(
-  'SELECT pet_id, p.name, species, breed, sex, birth_date, notes,
+  'SELECT pet_id, p.name, species, breed, sex, birth_date,
           o.name AS owner_name
    FROM pets p
    INNER JOIN users o ON p.owner_id = o.user_id
@@ -46,7 +46,7 @@ $stmt->execute([$id]);
 $pet["records"] = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $stmt = $pdo->prepare('
-  SELECT a.appt_id, a.scheduled_at, a.status, a.reason, a.description,
+  SELECT a.appt_id, a.scheduled_at, a.status, a.reason, a.notes,
          v.name AS vet_name
   FROM appointments a
   LEFT JOIN users v ON a.vet_id = v.user_id

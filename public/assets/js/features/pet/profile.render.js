@@ -99,7 +99,8 @@ function displayPetAppointments (appointments) {
   }
 
   const now = new Date()
-  const isUpcoming = (appointment) => new Date(appointment.scheduled_at.replace(' ', 'T')) >= now
+  // Pending requests have no scheduled_at yet; count them as upcoming.
+  const isUpcoming = (appointment) => !appointment.scheduled_at || new Date(appointment.scheduled_at.replace(' ', 'T')) >= now
   const upcoming = appointments.filter(isUpcoming).reverse()
   const past = appointments.filter((appointment) => !isUpcoming(appointment))
 
@@ -117,19 +118,19 @@ function createAppointmentGroup (label, appointments) {
 }
 
 function createPetAppointmentCard (appointment) {
-  const date = new Date(appointment.scheduled_at.replace(' ', 'T'))
-  const month = createEl('span', '', date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase())
-  const day = createEl('strong', '', String(date.getDate()))
+  const date = appointment.scheduled_at ? new Date(appointment.scheduled_at.replace(' ', 'T')) : null
+  const month = createEl('span', '', date ? date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() : 'TBD')
+  const day = createEl('strong', '', date ? String(date.getDate()) : '—')
   const dateTile = createEl('div', 'pet-appt-card__date', month, day)
 
-  const title = createEl('h3', 'pet-appt-card__title', appointment.reason ?? 'Appointment')
+  const title = createEl('h3', 'pet-appt-card__title', formatLabel(appointment.reason))
   const status = createEl('span', 'status-pill', formatLabel(appointment.status))
   const topRow = createEl('div', 'pet-appt-card__top-row', title, status)
 
-  const details = createEl('p', '', `${formatTime(appointment.scheduled_at)} · ${appointment.vet_name ?? 'No vet assigned yet'}`)
+  const details = createEl('p', '', `${appointment.scheduled_at ? formatTime(appointment.scheduled_at) : 'Not scheduled yet'} · ${appointment.vet_name ?? 'No vet assigned yet'}`)
   const info = createEl('div', 'pet-appt-card__info', topRow, details)
-  if (appointment.description) {
-    info.append(createEl('p', 'pet-appt-card__description', appointment.description))
+  if (appointment.notes) {
+    info.append(createEl('p', 'pet-appt-card__notes', appointment.notes))
   }
 
   const card = createEl('article', 'card pet-appt-card', dateTile, info)

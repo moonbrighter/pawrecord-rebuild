@@ -16,7 +16,7 @@ CREATE DATABASE IF NOT EXISTS pawrecord_db;
 CREATE TABLE `appointments` (
   `appt_id` int(10) UNSIGNED NOT NULL,
   `reason` enum('annual_checkup','vaccination','booster','follow_up','spay_neuter','injury','illness','behavior','other') NOT NULL DEFAULT 'other',
-  `description` text DEFAULT NULL,
+  `notes` text DEFAULT NULL,
   `requested_at` datetime NOT NULL,
   `scheduled_at` datetime DEFAULT NULL,
   `status` enum('pending','confirmed','checked_in','no_show','completed','declined','cancelled') NOT NULL DEFAULT 'pending',
@@ -29,7 +29,7 @@ CREATE TABLE `appointments` (
 -- Dumping data for table `appointments`
 --
 
-INSERT INTO `appointments` (`appt_id`, `reason`, `description`, `requested_at`, `scheduled_at`, `status`, `created_at`, `pet_id`, `vet_id`) VALUES
+INSERT INTO `appointments` (`appt_id`, `reason`, `notes`, `requested_at`, `scheduled_at`, `status`, `created_at`, `pet_id`, `vet_id`) VALUES
 (1, 'annual_checkup', NULL, '2026-10-01 10:00:00', '2026-10-10 09:00:00', 'completed', '2026-10-24 09:54:32', 1, 5),
 (4, 'illness', NULL, '2026-10-19 09:00:00', '2026-10-20 10:00:00', 'checked_in', '2026-10-24 09:54:32', 4, 6),
 (5, 'follow_up', NULL, '2026-10-15 09:00:00', '2026-10-25 10:00:00', 'confirmed', '2026-10-24 09:54:32', 5, 5),

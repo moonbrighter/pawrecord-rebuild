@@ -57,13 +57,13 @@ function createApptInfoFacts (appointment) {
     createFact('Owner', appointment.owner_name),
     createFact('Reason', createEl('span', 'status-pill', formatLabel(appointment.reason))),
     createFact('Status', createEl('span', 'status-pill', formatLabel(appointment.status))),
-    createFact('Requested on', formatDate(appointment.requested_at))
+    createFact('Requested for', `${formatDate(appointment.requested_at)} · ${formatTime(appointment.requested_at)}`)
   )
 }
 
 function createOwnerNote (appointment) {
   const heading = createEl('h3', 'appt-info__section-title', "Owner's note")
-  const note = createEl('p', 'appt-info__note', appointment.description ?? 'No note from the owner.')
+  const note = createEl('p', 'appt-info__note', appointment.notes ?? 'No note from the owner.')
   return createEl('div', 'appt-info__owner-note', heading, note)
 }
 

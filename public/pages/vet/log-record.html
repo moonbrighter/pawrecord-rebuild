@@ -8,6 +8,7 @@
     <script src="../../assets/js/core/config.js" defer></script>
     <script src="../../assets/js/features/auth/data.js" defer></script>
     <script src="../../assets/js/core/dom.js" defer></script>
+    <script src="../../assets/js/features/shared/render.js" defer></script>
     <script src="../../assets/js/features/record/render.js" defer></script>
     <script src="../../assets/js/features/pet/data.js" defer></script>
     <script src="../../assets/js/features/medication/data.js" defer></script>
@@ -32,7 +33,7 @@
       <section id="log-record-section">
         <h1>Log a record</h1>
         <form id="log-record-form" class="log-record-form">
-          <p id="log-record-pid" class="log-record-form__pid"></p>
+          <p id="selected-pet-pid" class="log-record-form__pid"></p>
           <input id="pet-id-input" name="pet_id" type="hidden" />
           <input id="appt-id-input" name="appt_id" type="hidden" />
           <div class="log-record-form__columns">
@@ -62,7 +63,7 @@
                 <div class="field">
                   <label for="dose-input">Dose</label>
                   <div class="log-record-form__dose">
-                    <input type="number" min="0" max="100" step="0.1" id="dose-select" name="dose" placeholder="1.5" aria-label="Dose">
+                    <input type="number" min="0" max="100" step="0.1" id="dose-input" name="dose" placeholder="1.5" aria-label="Dose">
                     <span>mL</span>
                   </div>
                 </div>

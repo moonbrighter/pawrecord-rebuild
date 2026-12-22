@@ -27,7 +27,7 @@ function renderPetPreview (pet) {
   const preview = document.getElementById('pet-preview-section')
   preview.innerHTML = ''
 
-  preview.append(createPreviewSummary(pet), createPreviewFacts(pet))
+  preview.append(createPreviewSummary(pet), createPreviewActions(pet), createPreviewFacts(pet))
 
   const user = JSON.parse(localStorage.getItem('user'))
   if (user.role !== 'owner') {
@@ -36,7 +36,6 @@ function renderPetPreview (pet) {
     preview.append(createUpcomingAppointment(pet))
   }
 
-  preview.append(createPreviewActions(pet))
   preview.hidden = false
 }
 
@@ -44,27 +43,41 @@ function createPreviewSummary (pet) {
   const avatar = createEl('div', 'pet-preview__avatar', '🐾')
   avatar.setAttribute('aria-hidden', 'true')
 
-  const species = createEl('span', 'pet-preview__species', pet.species ?? '')
-  const name = createEl('h2', 'pet-preview__name', pet.name, ' · ', species)
+  const name = createEl('h2', 'pet-preview__name', pet.name)
   name.id = 'pet-preview-name'
+
+  const breed = createEl('p', 'pet-preview__breed', [pet.breed, pet.species].filter(Boolean).join(' · '))
 
   const pid = createEl('p', 'pet-preview__pid', `PID: ${pet.pet_id}`)
 
-  const info = createEl('div', 'pet-preview__info', name, pid)
+  const info = createEl('div', 'pet-preview__info', name, breed, pid)
   return createEl('div', 'pet-preview__summary', avatar, info)
 }
 
 function createPreviewFacts (pet) {
-  const booster = pet.next_booster
-    ? [createEl('span', 'status-pill', formatLabel(pet.booster_status)), ' ', formatDate(pet.next_booster)]
-    : ['—']
+  const user = JSON.parse(localStorage.getItem('user'))
+  const sex = createFact('Sex', formatLabel(pet.sex))
+  const age = getAge(pet.birth_date)
+  const birthdate = formatDate(pet.birth_date)
+  const booster = [formatDate(pet.next_booster)]
+
+  if (user.role === 'owner') {
+    return createEl('dl', 'pet-preview__facts',
+      sex,
+      createFact('Age', age),
+      createFact('Birthdate', birthdate),
+      createFact('Next booster', ...booster)
+    )
+  }
+
+  if (pet.next_booster) {
+    booster.push(createEl('div', '', createEl('span', 'status-pill', formatLabel(pet.booster_status))))
+  }
 
   return createEl('dl', 'pet-preview__facts',
-    createFact('Breed', pet.breed),
+    sex,
+    createFact('Age', age, createEl('p', '', `Born ${birthdate}`)),
     createFact('Owner', pet.owner_name),
-    createFact('Age', getAge(pet.birth_date)),
-    createFact('Birthdate', formatDate(pet.birth_date)),
-    createFact('Last visit', formatDate(pet.administered_at)),
     createFact('Next booster', ...booster)
   )
 }

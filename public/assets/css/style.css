@@ -305,6 +305,11 @@ section {
     border: 1px solid var(--neutral-stroke);
   }
 
+  .pet-preview__facts {
+    display: grid;
+    grid-template: auto auto / 1fr 1fr
+  }
+
   .pet-preview__latest {
     display: flex;
     flex-direction: column;
@@ -331,7 +336,8 @@ section {
 
 .fact {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: flex-start;
   padding: var(--space-sm);
   border-bottom: 1px solid var(--neutral-stroke);
 

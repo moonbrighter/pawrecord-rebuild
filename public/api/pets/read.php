@@ -18,7 +18,7 @@ if ($_SESSION["role"] === "owner") {
 }
 
 $stmt = $pdo->prepare(
-  "SELECT p.pet_id, p.name, p.species, p.breed, p.birth_date,
+  "SELECT p.pet_id, p.name, p.species, p.breed, p.sex, p.birth_date,
           o.name AS owner_name,
           r.record_id,
           r.record_type,

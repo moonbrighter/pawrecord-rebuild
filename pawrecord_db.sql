@@ -15,7 +15,7 @@ CREATE DATABASE IF NOT EXISTS pawrecord_db;
 
 CREATE TABLE `appointments` (
   `appt_id` int(10) UNSIGNED NOT NULL,
-  `reason` enum('annual_checkup','vaccination','booster','follow_up','spay_neuter','injury','illness','behavior','other') NOT NULL DEFAULT 'other',
+  `reason` enum('wellness_checkup','vaccination','booster','follow_up','spay_or_neuter','injury','illness','behavior_concern','other') NOT NULL DEFAULT 'other',
   `notes` text DEFAULT NULL,
   `requested_at` datetime NOT NULL,
   `scheduled_at` datetime DEFAULT NULL,
@@ -30,11 +30,11 @@ CREATE TABLE `appointments` (
 --
 
 INSERT INTO `appointments` (`appt_id`, `reason`, `notes`, `requested_at`, `scheduled_at`, `status`, `created_at`, `pet_id`, `vet_id`) VALUES
-(1, 'annual_checkup', NULL, '2026-10-01 10:00:00', '2026-10-10 09:00:00', 'completed', '2026-10-24 09:54:32', 1, 5),
+(1, 'wellness_checkup', NULL, '2026-10-01 10:00:00', '2026-10-10 09:00:00', 'completed', '2026-10-24 09:54:32', 1, 5),
 (4, 'illness', NULL, '2026-10-19 09:00:00', '2026-10-20 10:00:00', 'checked_in', '2026-10-24 09:54:32', 4, 6),
 (5, 'follow_up', NULL, '2026-10-15 09:00:00', '2026-10-25 10:00:00', 'confirmed', '2026-10-24 09:54:32', 5, 5),
-(6, 'spay_neuter', NULL, '2026-10-16 11:00:00', '2026-11-02 13:00:00', 'confirmed', '2026-10-24 09:54:32', 6, 6),
-(7, 'behavior', 'My dog is uncontrollably horny.', '2026-10-18 10:00:00', '2026-11-05 15:30:00', 'cancelled', '2026-10-24 09:54:32', 7, 5),
+(6, 'spay_or_neuter', NULL, '2026-10-16 11:00:00', '2026-11-02 13:00:00', 'confirmed', '2026-10-24 09:54:32', 6, 6),
+(7, 'behavior_concern', 'My dog is uncontrollably horny.', '2026-10-18 10:00:00', '2026-11-05 15:30:00', 'cancelled', '2026-10-24 09:54:32', 7, 5),
 (9, 'injury', NULL, '2026-10-20 08:00:00', '2026-10-27 09:00:00', 'confirmed', '2026-10-24 09:54:32', 8, 6),
 (10, 'vaccination', NULL, '2026-10-20 09:00:00', '2026-11-20 10:00:00', 'confirmed', '2026-10-24 09:54:32', 9, 5),
 (12, 'booster', NULL, '2026-10-10 10:00:00', '2026-10-22 09:30:00', 'cancelled', '2026-10-24 09:54:32', 4, 5);

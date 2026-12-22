@@ -34,15 +34,6 @@ tabList.addEventListener('keydown', (event) => {
   selectTab(nextTab)
 })
 
-const petProfile = document.getElementById('pet-profile-section')
-
-petProfile.addEventListener('click', (event) => {
-  const logButton = event.target.closest('[data-action="log-record"]')
-  if (!logButton) return
-
-  window.location.href = `log-record.html?id=${logButton.dataset.petId}`
-})
-
 const recordsSearch = document.getElementById('records-search')
 
 recordsSearch.addEventListener('input', () => {

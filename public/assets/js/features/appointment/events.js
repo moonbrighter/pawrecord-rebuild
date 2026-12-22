@@ -18,15 +18,6 @@ apptList.addEventListener('click', (event) => {
   renderAppointmentInfo(appointment)
 })
 
-const apptInfo = document.getElementById('appt-info-section')
-
-apptInfo.addEventListener('click', (event) => {
-  const logButton = event.target.closest('[data-action="log-record"]')
-  if (!logButton) return
-
-  window.location.href = `log-record.html?appt=${logButton.dataset.apptId}&pet=${logButton.dataset.petId}`
-})
-
 const apptsSearch = document.getElementById('appts-search')
 
 apptsSearch.addEventListener('input', () => {

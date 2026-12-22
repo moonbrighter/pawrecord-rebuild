@@ -1,9 +1,14 @@
 function displayPets (pets) {
-  const petsList = document.getElementById('pets-list')
-  petsList.innerHTML = ''
+  const container = document.getElementById('pets-list')
+  container.innerHTML = ''
+
+  if (!pets.length) {
+    container.append(createEl('li', '', 'No pets found.'))
+    return
+  }
 
   for (const pet of pets) {
-    petsList.append(createEl('li', '', createPetCard(pet)))
+    container.append(createEl('li', '', createPetCard(pet)))
   }
 }
 

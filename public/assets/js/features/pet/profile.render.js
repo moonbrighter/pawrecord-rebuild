@@ -55,15 +55,13 @@ function displayRecords (records) {
   container.innerHTML = ''
 
   if (!records.length) {
-    container.append(createEl('p', '', 'No records yet.'))
+    container.append(createEl('li', '', 'No records found.'))
     return
   }
 
-  const list = createEl('ul', 'records-list')
   for (const record of records) {
-    list.append(createEl('li', '', createRecordCard(record)))
+    container.append(createEl('li', '', createRecordCard(record)))
   }
-  container.append(list)
 }
 
 function createRecordCard (record) {

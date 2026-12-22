@@ -377,7 +377,15 @@ section {
   background-color: var(--neutral-surface);
 }
 
+.button--primary {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 1.5rem; /* change to variable */
+  background: var(--action-primary);
+  color: var(--neutral-white);
+}
+
 .button--primary, .button-secondary {
+  text-decoration: none;
   cursor: pointer;
 }
 

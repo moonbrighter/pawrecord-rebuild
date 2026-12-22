@@ -384,7 +384,7 @@ section {
   color: var(--neutral-white);
 }
 
-.button--primary, .button-secondary {
+.button--primary, .button--secondary {
   text-decoration: none;
   cursor: pointer;
 }

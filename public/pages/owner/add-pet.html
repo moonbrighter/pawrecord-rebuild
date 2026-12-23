@@ -1,13 +1,120 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-<body>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../../assets/css/style.css" rel="stylesheet" />
+    <link href="../../assets/css/owner.css" rel="stylesheet" />
+    <script src="../../assets/js/core/config.js" defer></script>
+    <script src="../../assets/js/features/auth/data.js" defer></script>
+    <script src="../../assets/js/core/dom.js" defer></script>
+    <script src="../../assets/js/core/format.js" defer></script>
+    <script src="../../assets/js/features/shared/render.js" defer></script>
+    <script src="../../assets/js/features/pet/data.js" defer></script>
+    <script src="../../assets/js/features/appointment/data.js" defer></script>
+    <script
+      src="../../assets/js/features/appointment/book.render.js"
+      defer
+    ></script>
+    <script
+      src="../../assets/js/features/appointment/book.events.js"
+      defer
+    ></script>
+    <script src="../../assets/js/features/shared/events.js" defer></script>
+    <title>PawRecord</title>
+  </head>
+  <body>
+    <aside class="sidebar sticky">
+      <nav>
+        <ul>
+          <li><a class="sidebar-link" href="index.html">Home</a></li>
+          <li><a class="sidebar-link" href="pets.html">Pets</a></li>
+          <li>
+            <a class="sidebar-link" href="notifications.html">Notifications</a>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" id="sign-out" class="sign-out">Sign out</button>
+    </aside>
+    <main>
+      <section id="add-pet-section">
+        <h1>Add a pet</h1>
+        <form id="add-pet-form" class="add-pet-form page-form">
+          <div class="form__columns">
+            <div class="form__column">
+              <div class="field">
+                <label for="pet-name-input">Pet name</label>
+                <input
+                  type="text"
+                  id="pet-name-input"
+                  name="pet-name"
+                  placeholder="e.g Mochi"
+                  required
+                />
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label for="type-select">Type</label>
+                  <select id="type-select" name="type" required>
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                    <option value="bird">Bird</option>
+                    <option value="rabbit">Rabbit</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sex-select">Sex</label>
+                  <select id="sex-select" name="sex" required>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label for="breed-select">Breed</label>
+                  <select id="breed-select" name="breed" required>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="birthdate-input">Birthdate</label>
+                  <input id="birthdate-input" name="birthdate" type="date" />
+                </div>
+              </div>
+            </div>
+            <div class="form__column">
+              <div class="field">
+                <label class="log-record-form__label">Photos</label>
+                <p>Photo capture to be implemented.</p>
+              </div>
+              <div class="field">
+                <label for="notes-input">Notes (optional)</label>
+                <textarea
+                  id="notes-input"
+                  name="notes"
+                  rows="4"
+                  placeholder="Anything the clinic should know?"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="form__footer">
+            <button type="submit" class="button--primary">Save</button>
+            <p>Once saved, you can book appointments for this pet.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+    <div class="bottom-nav">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pets.html">Pets</a></li>
+          <li><a href="notifications.html">Notifications</a></li>
+        </ul>
+      </nav>
+    </div>
+  </body>
 </html>

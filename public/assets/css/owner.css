@@ -45,3 +45,9 @@
     cursor: not-allowed;
   }
 }
+
+@media (width <= 670px) {
+  .add-pet-form :nth-child(2 of .form__row) {
+    flex-wrap: wrap;
+  }
+}

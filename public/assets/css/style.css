@@ -151,6 +151,10 @@ section {
   flex-direction: column;
   padding: var(--space-xl);
   padding-top: var(--space-lg);
+
+  a {
+    width: max-content;
+  }
 }
 
 /* Shared Class Styling */
@@ -419,23 +423,22 @@ section {
   gap: var(--space-md);
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-}
-
 /* Shared Forms */
 
-.log-record-form,
-.edit-pet-form,
-.book-appt-form {
+.page-form {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   padding: var(--space-xl);
   border: 1px solid var(--neutral-stroke);
 
+  .form__row {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
   .field {
+    width: 100%;
     gap: var(--space-xs);
   }
 
@@ -459,17 +462,18 @@ section {
   }
 }
 
-.log-record-form__columns,
-.edit-pet-form__columns,
-.book-appt-form__columns {
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form__columns {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xl);
 }
 
-.log-record-form__column,
-.edit-pet-form__column,
-.book-appt-form__column {
+.form__column {
   flex: 1;
   min-width: min(18rem, 100%);
   display: flex;
@@ -477,9 +481,7 @@ section {
   gap: var(--space-md);
 }
 
-.log-record-form__footer,
-.edit-pet-form__footer,
-.book-appt-form__footer {
+.form__footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -513,7 +515,7 @@ section {
     padding-bottom: 5rem;
   }
 
-  .book-appt-form__footer button {
+  .form__footer button {
     width: 100%;
   }
 

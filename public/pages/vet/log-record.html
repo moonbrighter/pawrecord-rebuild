@@ -32,12 +32,12 @@
     <main>
       <section id="log-record-section">
         <h1>Log a record</h1>
-        <form id="log-record-form" class="log-record-form">
+        <form id="log-record-form" class="page-form">
           <p id="selected-pet-pid" class="log-record-form__pid"></p>
           <input id="pet-id-input" name="pet_id" type="hidden" />
           <input id="appt-id-input" name="appt_id" type="hidden" />
-          <div class="log-record-form__columns">
-            <div class="log-record-form__column">
+          <div class="form__columns">
+            <div class="form__column">
               <div class="field">
                 <label for="pet-select">Pet name</label>
                 <select id="pet-select">
@@ -53,14 +53,14 @@
                 </select>
               </div>
 
-              <div class="log-record-form__row">
+              <div class="form__row">
                 <div class="field">
                   <label for="medication-select">Medication</label>
                     <select id="medication-select" name="med_id">
                       <option value="">None</option>
                     </select>
                 </div>
-                <div class="field">
+                <div class="dose-field field">
                   <label for="dose-input">Dose</label>
                   <div class="log-record-form__dose">
                     <input type="number" min="0" max="100" step="0.1" id="dose-input" name="dose" placeholder="1.5" aria-label="Dose">
@@ -77,9 +77,9 @@
                 <input id="next-due-input" name="next_booster" type="date" />
               </div>
             </div>
-            <div class="log-record-form__column">
+            <div class="form__column">
               <div class="field">
-                <p class="log-record-form__label">Photos</p>
+                <label class="log-record-form__label">Photos</label>
                 <p>Photo capture to be implemented.</p>
               </div>
               <div class="field">
@@ -88,7 +88,7 @@
               </div>
             </div>
           </div>
-          <div class="log-record-form__footer">
+          <div class="form__footer">
             <button type="submit" class="button--primary">Save record</button>
             <p>Saved on this device and synced when you're back online.</p>
           </div>

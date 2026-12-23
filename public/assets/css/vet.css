@@ -137,14 +137,8 @@
 
 /* Log a record */
 
-.log-record-form__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-
-  > :first-child {
-    flex: 1;
-  }
+.dose-field {
+  flex: 1;
 }
 
 .log-record-form__dose {
@@ -176,6 +170,6 @@
   }
 }
 
-.edit-pet-form input:read-only {
+.page-form input:read-only {
   color: var(--neutral-body);
 }

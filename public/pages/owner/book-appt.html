@@ -31,11 +31,11 @@
     <main>
       <section id="book-appt-section">
         <h1>Book an appointment</h1>
-        <form id="book-appt-form" class="book-appt-form">
+        <form id="book-appt-form" class="page-form">
           <p id="selected-pet-pid" class="book-appt-form__pid"></p>
           <input id="pet-id-input" name="pet_id" type="hidden" />
-          <div class="book-appt-form__columns">
-            <div class="book-appt-form__column">
+          <div class="form__columns">
+            <div class="form__column">
               <div class="field">
                 <label for="pet-select">Pet name</label>
                 <select id="pet-select">
@@ -61,7 +61,7 @@
                 <input id="date-input" name="date" type="date" required />
               </div>
             </div>
-            <div class="book-appt-form__column">
+            <div class="form__column">
               <fieldset class="book-appt-form__time">
                 <legend>Time</legend>
                 <div id="time-slots" class="time-slots"></div>
@@ -77,7 +77,7 @@
               </div>
             </div>
           </div>
-          <div class="book-appt-form__footer">
+          <div class="form__footer">
             <button type="submit" class="button--primary">Send request</button>
             <p>Your request stays Pending until the clinic confirms it.</p>
           </div>

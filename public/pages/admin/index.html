@@ -4,13 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="../../assets/css/style.css" rel="stylesheet" />
+    <link href="../../assets/css/vet.css" rel="stylesheet" />
+    <script src="../../assets/js/core/config.js" defer></script>
+    <script src="../../assets/js/core/dom.js" defer></script>
+    <script src="../../assets/js/core/format.js" defer></script>
+    <script src="../../assets/js/features/auth/data.js" defer></script>
     <script src="../../assets/js/features/shared/render.js" defer></script>
+    <script src="../../assets/js/features/shared/events.js" defer></script>
     <script src="../../assets/js/features/home/events.js" defer></script>
+    <script src="../../assets/js/features/admin/home.render.js" defer></script>
+    <script src="../../assets/js/features/admin/home.events.js" defer></script>
     <title>PawRecord</title>
   </head>
   <body>
+    <aside class="sidebar sticky">
+      <nav>
+        <ul>
+          <li><a class="sidebar-link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="sidebar-link" href="pets.html">Pets</a></li>
+          <li><a class="sidebar-link" href="appointments.html">Appointments</a></li>
+          <li><a class="sidebar-link" href="notifications.html">Notifications</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="sign-out" class="sign-out">Sign out</button>
+    </aside>
     <main>
-      <h1>Hello <span class="greeting-name"></span></h1>
+      <div class="split-view">
+        <section id="today-section">
+          <h1>Welcome, <span class="greeting-name"></span></h1>
+          <a class="button--primary" href="appointments.html">Review requests</a>
+          <div class="title-row">
+            <h2>Today's appointments</h2>
+            <a href="appointments.html">See all</a>
+          </div>
+          <ul id="today-list" class="appt-list"></ul>
+        </section>
+        <section id="requests-section">
+          <div class="title-row">
+            <h2>Pending requests</h2>
+            <a href="appointments.html">See all</a>
+          </div>
+          <ul id="requests-list" class="appt-list"></ul>
+        </section>
+      </div>
     </main>
+    <div class="bottom-nav">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pets.html">Pets</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+          <li><a href="notifications.html">Notifications</a></li>
+        </ul>
+      </nav>
+    </div>
   </body>
 </html>

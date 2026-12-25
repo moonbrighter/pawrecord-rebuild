@@ -503,6 +503,10 @@ section {
   #pet-preview-section {
     display: none;
   }
+
+  #requests-section {
+    display: none;
+  }
 }
 
 @media (width <= 670px) {

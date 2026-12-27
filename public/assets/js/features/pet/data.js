@@ -1,4 +1,10 @@
-async function fetchPets () {
+async function fetchBreeds () {
+  const data = await fetch(`${ASSETS_BASE}/data/breeds.json`)
+  const result = await data.json()
+  return result;
+}
+
+async function fetchPets() {
   try {
     const response = await fetch(`${API_BASE}/pets/read.php`)
     const result = await response.json()
@@ -34,4 +40,18 @@ async function fetchPet () {
     if (!pet) throw error
     return pet
   }
+}
+
+async function addPet(data) {
+  const response = await fetch(`${API_BASE}/pets/creat.php`, {
+    method: 'POST',
+    body: data
+  })
+  const result = await response.json()
+
+  if (!result.success) {
+    throw new Error(result.message)
+  }
+
+  return result;
 }
